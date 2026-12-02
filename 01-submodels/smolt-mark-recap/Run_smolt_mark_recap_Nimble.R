@@ -11,6 +11,7 @@ library(lubridate)
 
 source("00-basics/plotfunctions.r")
 
+source("01-submodels/smolt-mark-recap/data-read-in-Salaca.R")
 
 modelfile<-"01-submodels/smolt-mark-recap/BB_final.R"
 source(modelfile)

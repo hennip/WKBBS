@@ -4,6 +4,7 @@ df<-read_xlsx("../../01-Projects/WGBAST/smolt-mark-recapture/Salaca/Salaca_smolt
                     col_names=T, guess_max = 10000)
 df;dim(df)
 
+choose_year<-2025
 # Rename variables and remove lines indicating that data is interpolated
 df1<- df |>   
   rename(catch=`Unmarked fish captured`,
@@ -15,15 +16,15 @@ df1<- df |>
   mutate(date_yday=yday(Date)) |> 
   select(Date,date_yday, everything())
   
-df1<-df1 |> filter(Year==2025)
+df1<-df1 |> filter(Year==choose_year)
 df1;dim(df1)
 
 # Environmental covariates
 # ==============================
 df_env<-df1 |> select(Year, Month, Day, temp )
 # Covariates
-wt<-df_catch$w_temp
-wl<-df_catch$w_height
+#wt<-df_catch$w_temp
+#wl<-df_catch$w_height
 
 
 # Catch and release data 
@@ -31,8 +32,14 @@ wl<-df_catch$w_height
 df_cm<-df1 |> 
   select(Year,date_yday, catch, n_marked ) 
 # Remove days from the start with zero catch
-min_catch_date<-min(df_c |> filter(catch>0) |> select(date_yday))
-df_cm<-df_cm |> filter(date_yday>=min_catch_date)
+min_catch_date<-min(df_cm |> filter(catch>0) |> select(date_yday))
+max_catch_date<-max(df_cm |> select(date_yday))
+
+df_cm<-df_cm |> 
+  select(-Year) |> 
+  filter(date_yday>=min_catch_date) |> 
+  complete(date_yday=min_catch_date:max_catch_date) |> 
+  arrange(date_yday)
 print(x=df_cm, n=100)
 
 N<-dim(df_cm)[1]
@@ -47,10 +54,10 @@ rind<-rind[!(rind %in% N)]
 # ==============================
 
 df_mark_recaps<-df1 |> select(-catch ) |> 
-  select(Year,date_yday,n_released, `Day 1`:`Day 21`)|> 
-  filter(is.na(n_released)==F) |> 
+  select(Year,date_yday,n_marked, `Day 1`:`Day 21`)|> 
+  filter(is.na(n_marked)==F) |> 
   rename(rel_yday=date_yday) |> 
-  select(Year,rel_yday, n_released, `Day 1`:`Day 21`)
+  select(Year,rel_yday, n_marked, `Day 1`:`Day 21`)
 
 # # Separate releases (number of marked)
 # df_rel<-df2 |> 
@@ -58,7 +65,8 @@ df_mark_recaps<-df1 |> select(-catch ) |>
 # df_rel
 
 # Separate recaptures
-df_recaps<-df_mark_recaps |> pivot_longer(`Day 1`:`Day 21`, names_to = "rec_lag") |> 
+df_recaps<-df_mark_recaps |> 
+  pivot_longer(`Day 1`:`Day 21`, names_to = "rec_lag") |> 
   rename(n_recap=value) |> 
   mutate(rec_lag2=as.numeric(str_extract(rec_lag, "[0-9]+"))) |> 
   mutate(rec_yday=rel_yday+rec_lag2) |> 
@@ -68,7 +76,7 @@ df_recaps
 
 
 # Check that start dates are the same
-min(df_c$date_yday)
+min(df_cm$date_yday)
 min_catch_date # Check that this is the same
 min(df_recaps$rel_yday, na.rm=T)
 
@@ -89,9 +97,3 @@ for(i in 1:dim(df_recaps)[1]){
 
 
 
-
-# For checkup    
-df_recaps$rel_date
-x<-df_recaps|> filter(rel_yday==153, is.na(recap_date)==F) |> 
-  select(rel_yday, recap_yday, everything())
-print(x=x, n=100)
