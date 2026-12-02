@@ -9,7 +9,8 @@ choose_year<-2025
 df1<- df |>   
   rename(catch=`Unmarked fish captured`,
          n_marked=`Number of marked fish released`,
-         temp=`Water temperature at the rivermouth`,
+         wt=`Water temperature at the rivermouth`,
+        wl=Waterlevel,
          Day=Date) |> 
   mutate(Date=mdy(paste(Month, Day,Year))) |> 
   filter(is.na(Coment1)==T) |>  # comments indicating catch data is interpolated 
@@ -21,10 +22,10 @@ df1;dim(df1)
 
 # Environmental covariates
 # ==============================
-df_env<-df1 |> select(Year, Month, Day, temp )
+df_env<-df1 |> select(Year, Month, Day, wt, wl)
 # Covariates
-#wt<-df_catch$w_temp
-#wl<-df_catch$w_height
+wt<-df_env$wt
+wl<-df_env$wl
 
 
 # Catch and release data 

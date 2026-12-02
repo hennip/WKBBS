@@ -1,6 +1,5 @@
 
 
-#setwd("//storage-dh.slu.se/home$/rewh0001/My Documents/ICES WGBAST/Benchmark_2026/Smolt_mark_recap/")
 library(coda)
 library(extraDistr)
 library(nimble)
@@ -11,7 +10,8 @@ library(lubridate)
 
 source("00-basics/plotfunctions.r")
 
-source("01-submodels/smolt-mark-recap/data-read-in-Salaca.R")
+#source("01-submodels/smolt-mark-recap/data-read-in-Salaca.R")
+source("01-submodels/smolt-mark-recap/data-read-in-Pirita.R")
 
 modelfile<-"01-submodels/smolt-mark-recap/BB_final.R"
 source(modelfile)
@@ -45,7 +45,7 @@ Mconsts<-list(N=N, rind=rind,nrobs=length(rind),alphaP=rep(1/N,times=N)+0.1)
 Mdata<-list(m=as.vector(m) ,  
             swt=(wt[1:N]-mean(wt))/sd(wt), 
             swl=(wl[1:N]-mean(wl))/sd(wl),
-            Ncatch=df_mc$catch,r=df_r)  
+            Ncatch=df_cm$catch,r=df_r)  
 
 #Mconsts<-list(N=N, rind=rind,nrobs=length(rind),mu_mu_ag=log(N/2))
 #Mdata<-list(m=m ,  swt=(wt[1:N]-mean(wt))/sd(wt), swl=(wl[1:N]-mean(wl))/sd(wl),Ncatch=catch,r=r)  
