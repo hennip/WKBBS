@@ -1,6 +1,7 @@
 
-# Salaca data from Janis
-df<-read_xlsx("../../01-Projects/WGBAST/smolt-mark-recapture/Pirita/Pirita_smolt mark-recapture experiments 2006-2026.xlsx", 
+# Pirita data from Martin
+#df<-read_xlsx("../../01-Projects/WGBAST/smolt-mark-recapture/Pirita/Pirita_smolt mark-recapture experiments 2006-2026.xlsx", 
+df<-read_xlsx("01-submodels/smolt-mark-recap/Pirita_smolt mark-recapture experiments 2006-2026.xlsx", 
               col_names=T, guess_max = 10000)
 df;dim(df)
 
