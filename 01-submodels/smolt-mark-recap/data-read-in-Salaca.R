@@ -1,6 +1,7 @@
 
 # Salaca data from Janis
-df<-read_xlsx("../../01-Projects/WGBAST/smolt-mark-recapture/Salaca/Salaca_smolt mark-recapture experiments 1964-2026.xlsx", 
+#df<-read_xlsx("../../01-Projects/WGBAST/smolt-mark-recapture/Salaca/Salaca_smolt mark-recapture experiments 1964-2026.xlsx", 
+df<-read_xlsx("01-submodels/smolt-mark-recap/Salaca_smolt mark-recapture experiments 1964-2026.xlsx", 
                     col_names=T, guess_max = 10000)
 df;dim(df)
 
@@ -9,7 +10,8 @@ choose_year<-2025
 df1<- df |>   
   rename(catch=`Unmarked fish captured`,
          n_marked=`Number of marked fish released`,
-         temp=`Water temperature at the rivermouth`,
+         temp=`Water temperature in nursary habitats (20km from river mouth) (Lat, Lon: 57.846582, 24.490575)`,
+         w_level=`Water level (cm) in nursary habitats (20km from river mouth) (Lat, Lon: 57.846582, 24.490575)`,
          Day=Date) |> 
   mutate(Date=mdy(paste(Month, Day,Year))) |> 
   filter(is.na(Coment1)==T) |>  # comments indicating catch data is interpolated 
